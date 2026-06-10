@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>DM AU · SEO Quality-Gate Handoff — the full gate tree, end to end</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A0E2E;--muted:#6b6078;--line:#eadff0;--paper:#fffaf5;--yellow:#FFD24A;--orange:#F59425;--pink:#E91E63;--purple:#4A1E70;--green:#0a7545;--shadow:0 18px 70px rgba(26,14,46,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
+body{margin:0;max-width:100%;overflow-x:hidden;background:radial-gradient(circle at 86% 0,#ffe0f0 0,transparent 32%),linear-gradient(180deg,#fffaf5,#f7f1ff 58%,#fffaf5);color:var(--ink);font:16px/1.55 'Inter Tight',system-ui,sans-serif}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--yellow),var(--orange),var(--pink),var(--purple));z-index:30}
+.mast{position:sticky;top:0;z-index:20;background:rgba(255,250,245,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:0 10px 40px rgba(26,14,46,.06)}
+.wrap{width:calc(100% - 40px);max-width:1220px;margin:auto}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font:800 18px/1 'Plus Jakarta Sans',sans-serif}
+.dm-logo{width:42px;height:42px;display:block}
+.mast-meta{font:800 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--pink)}
+.hero{padding:74px 0 38px}
+.kicker,.num{font:800 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--pink)}
+h1{max-width:1050px;margin:16px 0 18px;font:800 clamp(42px,6vw,78px)/.98 'Plus Jakarta Sans',sans-serif;letter-spacing:0}
+em{font-style:normal;background:linear-gradient(90deg,var(--yellow),var(--orange),var(--pink),var(--purple));-webkit-background-clip:text;color:transparent}
+.lead{max-width:850px;font-size:21px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:28px}
+.metric{padding:18px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.88);box-shadow:var(--shadow)}
+.metric b{display:block;font-size:30px;line-height:1}
+.metric span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+
+/* generic section */
+.sec{padding:30px 0}
+.sec-head{display:grid;grid-template-columns:150px 1fr;gap:24px;margin-bottom:22px}
+h2{margin:0;font:800 clamp(30px,4.5vw,54px)/1 'Plus Jakarta Sans',sans-serif}
+h3{font:800 22px/1.1 'Plus Jakarta Sans',sans-serif;margin:0 0 12px}
+
+/* rules / cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rule{padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.9);box-shadow:var(--shadow)}
+.rule .n{font:800 13px/1 'JetBrains Mono',monospace;color:var(--pink)}
+.rule h4{font:800 17px/1.2 'Plus Jakarta Sans',sans-serif;margin:8px 0 6px}
+.rule p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* command block */
+.cmd{font:800 13px/1.5 'JetBrains Mono',monospace;background:#1A0E2E;color:#ffe9b0;border-radius:12px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:10px 0}
+.cmd .c{color:#ff9ed0}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+.tbl th{text-align:left;font:800 11px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--purple);background:#faf4ff;padding:11px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td b{color:var(--ink)}
+.tbl code{font:800 12px/1.3 'JetBrains Mono',monospace;color:var(--purple);word-break:break-word}
+
+/* run-type + level chips */
+.chip{display:inline-block;font:800 10px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#fff;border-radius:999px;padding:5px 9px}
+.chip.auto{background:var(--green)}.chip.human{background:var(--orange)}.chip.agent{background:var(--purple)}.chip.block{background:var(--pink)}
+.lvl{display:inline-flex;align-items:center;gap:5px;font:800 12px/1 'JetBrains Mono',monospace}
+.lvl .d{width:9px;height:9px;border-radius:50%}
+.lvl.s{color:var(--green)}.lvl.s .d{background:var(--green)}
+.lvl.h{color:var(--orange)}.lvl.h .d{background:var(--orange)}
+.lvl.i{color:var(--muted)}.lvl.i .d{background:#b9b0c4}
+
+/* ====== CEx TREE SYSTEM (locked DM layout) ====== */
+.tree-section{padding:24px 0 50px}
+.tree-head{display:grid;grid-template-columns:150px 1fr;gap:24px;margin-bottom:24px}
+.tree-map{max-width:1060px;margin:0 auto;padding:18px 0 20px 34px;position:relative}
+.tree-map:before{content:"";position:absolute;left:30px;top:116px;bottom:18px;width:4px;background:#efe5f2}
+.tree-root{display:inline-flex;align-items:center;gap:18px;margin:0 0 24px 0;padding:22px 38px;border-radius:999px;background:#1A0E2E;color:#fff;font:800 28px/1 'Plus Jakarta Sans',sans-serif}
+.tree-root span{width:16px;height:16px;border-radius:50%;background:#FFA02B}
+.tree-actions{display:flex;gap:22px;justify-content:flex-start;margin:0 0 28px 146px}
+.tree-actions button{border:0;background:transparent;color:#4A1E70;font:800 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;cursor:pointer}
+.tree-major,.tree-branch{background:transparent;border:0;box-shadow:none;position:relative}
+.tree-major{margin:0 0 34px 86px}
+.tree-major:before,.tree-branch:before{content:"";position:absolute;top:36px;height:4px;background:#efe5f2}
+.tree-major:before{left:-86px;width:86px}
+.tree-branch:before{left:-64px;width:64px}
+.tree-major-summary,.tree-branch-summary,.keyword-pill{list-style:none;cursor:pointer}
+.tree-major-summary::-webkit-details-marker,.tree-branch-summary::-webkit-details-marker,.keyword-pill::-webkit-details-marker{display:none}
+.tree-major-summary{min-height:82px;display:flex;align-items:center;gap:22px;padding:18px 24px 18px 44px;border-radius:999px;background:#562080;color:#fff}
+.tree-major.g2 .tree-major-summary{background:#3d1a63}
+.tree-major.g3 .tree-major-summary{background:#7a2363}
+.tree-major.g4 .tree-major-summary{background:#1A0E2E}
+.tree-label{font:800 18px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.74)}
+.tree-major-summary strong{font:800 30px/1 'Plus Jakarta Sans',sans-serif;overflow-wrap:anywhere}
+.tree-major-summary b{margin-left:auto;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.18);font:800 16px/1 'JetBrains Mono',monospace;white-space:nowrap}
+.chev{width:18px;height:18px;position:relative;display:inline-block;transition:transform .2s ease;flex-shrink:0}
+.chev:before{content:">";position:absolute;inset:0;display:grid;place-items:center;font:900 22px/1 'JetBrains Mono',monospace}
+details[open]>summary .chev{transform:rotate(90deg)}
+.tree-children{margin:28px 0 0 46px;padding:8px 0 2px 64px;position:relative}
+.tree-children:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#efe5f2}
+.tree-branch{margin:28px 0}
+.tree-branch-summary{display:flex;align-items:center;gap:22px;min-height:78px;width:max-content;max-width:100%;padding:16px 26px 16px 44px;border:2px solid #eadff0;border-radius:999px;background:#fff;box-shadow:0 8px 20px rgba(74,30,112,.08)}
+.tree-branch-summary code{font:800 22px/1 'JetBrains Mono',monospace;color:#756b85;background:transparent}
+.tree-branch-summary strong{font:800 26px/1.05 'Plus Jakarta Sans',sans-serif;color:#1A0E2E;overflow-wrap:anywhere}
+.tree-branch-summary b{padding:8px 14px;border-radius:999px;background:#562080;color:#fff;font:800 16px/1 'JetBrains Mono',monospace}
+.keyword-pill-cloud{display:flex;flex-wrap:wrap;gap:10px 12px;margin:18px 0 0 18px;padding:4px 0}
+.keyword-pill-detail{display:inline-block;max-width:100%;position:relative}
+.keyword-pill-detail summary{list-style:none;cursor:pointer}
+.keyword-pill-detail summary::-webkit-details-marker{display:none}
+.keyword-pill{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:11px 14px;border:2px solid #eadff0;border-radius:999px;background:#fffaf5;box-shadow:0 4px 14px rgba(74,30,112,.05);font:800 14px/1.2 'Plus Jakarta Sans',sans-serif;color:#1A0E2E}
+.keyword-pill span{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.keyword-pill b{padding:6px 9px;border-radius:999px;color:#fff;font:800 10px/1 'JetBrains Mono',monospace;white-space:nowrap}
+.keyword-pill.t-auto b{background:var(--green)}.keyword-pill.t-human b{background:var(--orange)}.keyword-pill.t-agent b{background:var(--purple)}
+.keyword-pill-detail[open] .keyword-pill{background:#1A0E2E;color:#fff;border-color:#1A0E2E}
+.keyword-pill-detail[open] .keyword-pill.t-auto b{background:var(--green)}
+.keyword-pill-detail[open] .keyword-pill.t-human b{background:var(--orange)}
+.keyword-pill-detail[open] .keyword-pill.t-agent b{background:var(--purple)}
+.keyword-pill-meta{width:min(560px,calc(100vw - 80px));margin:8px 0 12px 0;padding:14px 16px;border:1px solid #eadff0;border-radius:16px;background:#fff;box-shadow:0 12px 32px rgba(26,14,46,.09);position:relative;z-index:2;color:var(--muted)}
+.keyword-pill-meta p{margin:8px 0;font-size:14px;line-height:1.5}
+.keyword-pill-meta .what{color:var(--ink);font-size:14.5px}
+.keyword-pill-meta code{font:800 12px/1.35 'JetBrains Mono',monospace;color:#4A1E70;word-break:break-word;display:inline-block}
+.keyword-pill-meta .run{background:#1A0E2E;color:#ffe9b0;border-radius:9px;padding:9px 11px;font:800 12px/1.45 'JetBrains Mono',monospace;word-break:break-word;display:block;margin-top:4px}
+.keyword-pill-meta .run b{color:#ff9ed0}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}
+footer b{color:var(--ink)}
+
+@media(min-width:761px){.hero{padding:52px 0 26px}h1{font-size:clamp(36px,4.8vw,62px);max-width:920px}.lead{font-size:19px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}.metric{padding:14px 16px}.metric b{font-size:26px}.sec-head{grid-template-columns:120px 1fr;margin-bottom:18px}.tree-head{grid-template-columns:120px 1fr;margin-bottom:18px}.tree-map{max-width:1120px;padding-top:10px}.tree-root{font-size:24px;padding:16px 28px;margin-bottom:18px}.tree-root span{width:13px;height:13px}.tree-actions{margin-left:120px;margin-bottom:20px}.tree-major{margin-bottom:24px}.tree-major-summary{min-height:66px;padding:14px 20px 14px 34px}.tree-label{font-size:14px}.tree-major-summary strong{font-size:25px}.tree-major-summary b{font-size:14px;padding:8px 14px}.tree-children{margin-top:20px;padding-left:54px}.tree-branch{margin:20px 0}.tree-branch-summary{min-height:62px;padding:13px 20px 13px 32px;gap:16px}.tree-branch-summary code{font-size:18px}.tree-branch-summary strong{font-size:20px}.tree-branch-summary b{font-size:14px;padding:7px 12px}.keyword-pill-cloud{gap:8px 10px;margin-top:14px}.keyword-pill{padding:9px 12px;font-size:13px}.keyword-pill b{padding:5px 8px;font-size:10px}}
+
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.mast .wrap{align-items:flex-start;padding:10px 0}.mast-meta{display:none}.brand{font-size:15px}.dm-logo{width:34px;height:34px}.hero,.sec-head,.tree-head{text-align:center}.hero{padding:30px 0 18px}.kicker,.num{font-size:10px}.hero h1{font-size:32px;line-height:1.04;margin:12px auto 12px}.lead{font-size:15px;line-height:1.42;margin-left:auto;margin-right:auto}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.metric{padding:12px 10px}.metric b{font-size:24px}.metric span{font-size:12px}.sec-head{display:block;margin-bottom:14px}.sec-head h2,.tree-head h2{font-size:30px;margin:8px auto}.cards{grid-template-columns:1fr}.tree-head{display:block;margin-bottom:16px}.tree-map{padding-left:4px}.tree-map:before{left:8px;top:74px;width:3px}.tree-root{font-size:19px;padding:14px 22px;margin-bottom:16px}.tree-root span{width:12px;height:12px}.tree-actions{margin:0 0 18px 30px;gap:18px}.tree-actions button{font-size:10px;letter-spacing:.12em}.tree-major{margin-left:30px;margin-bottom:22px}.tree-major:before{left:-30px;width:30px;top:30px;height:3px}.tree-major-summary{border-radius:22px;display:grid;grid-template-columns:1fr auto;gap:10px 12px;min-height:0;padding:16px;text-align:left}.tree-major-summary .tree-label{grid-column:1 / -1;font-size:12px}.tree-major-summary strong{font-size:21px;line-height:1.05;grid-column:1 / -1}.tree-major-summary b{font-size:12px;padding:8px 12px}.tree-major-summary .chev{align-self:center}.tree-children{margin:16px 0 0 12px;padding-left:22px}.tree-children:before{width:3px}.tree-branch{margin:16px 0}.tree-branch:before{left:-22px;width:22px;top:28px;height:3px}.tree-branch-summary{border-radius:22px;display:grid;grid-template-columns:auto 1fr;gap:8px 10px;min-height:0;padding:14px;text-align:left}.tree-branch-summary code{font-size:16px}.tree-branch-summary strong{font-size:17px;line-height:1.1}.tree-branch-summary b{font-size:12px;padding:7px 10px;grid-column:1 / -1;justify-self:start}.tree-branch-summary .chev{position:absolute;right:14px;top:18px}.keyword-pill-cloud{gap:7px;margin-top:12px;margin-left:0}.keyword-pill-detail,.keyword-pill{width:100%}.keyword-pill{justify-content:space-between;border-radius:18px;padding:11px 12px;font-size:13px}.keyword-pill span{max-width:none;white-space:normal;overflow-wrap:anywhere;line-height:1.2}.keyword-pill-meta{width:100%;font-size:13px}.cmd{font-size:11px}.tbl{font-size:12.5px}.tbl th,.tbl td{padding:9px 10px}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="mast"><div class="wrap">
+  <div class="brand">
+    <svg class="dm-logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="dmGradient" x1="8" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#FFD24A"/><stop offset=".34" stop-color="#F59425"/><stop offset=".68" stop-color="#E91E63"/><stop offset="1" stop-color="#4A1E70"/></linearGradient></defs>
+      <rect x="4" y="4" width="56" height="56" rx="17" fill="url(#dmGradient)"/>
+      <path d="M18 42V20h9.2c6.4 0 10.7 4.2 10.7 10.9S33.6 42 27.1 42H18Zm7-6h2.1c3.4 0 5.6-2.1 5.6-5.1 0-3.1-2.2-5-5.6-5H25v10Zm17 6V20h7v22h-7Z" fill="white" opacity=".94"/>
+    </svg>
+    <span>Digital Movement&nbsp;AU</span>
+  </div>
+  <div class="mast-meta">SEO Quality-Gate Handoff</div>
+</div></header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero"><div class="wrap">
+    <div class="kicker">Digital Movement AU · SEO Team Playbook</div>
+    <h1>Every quality gate behind <em>an SEO page.</em></h1>
+    <p class="lead">The complete, self-explanatory handoff for the DM AU SEO team. Four gate stages, run in order, from picking keywords to winning rankings. Open any gate in the tree to see — in plain language — what it checks, how it helps you rank on Google and get cited by AI, and the exact command (or skill) to run it.</p>
+    <div class="metrics">
+      <div class="metric"><b>4</b><span>gate stages (Scope → Page → Corpus → Live)</span></div>
+      <div class="metric"><b>50+</b><span>individual gates &amp; checks</span></div>
+      <div class="metric"><b>1</b><span>command runs the per-page chain</span></div>
+      <div class="metric"><b>0</b><span>pages ship without a GREEN verdict</span></div>
+    </div>
+  </div></section>
+
+  <!-- GOLDEN RULES -->
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="num">00 · Read first</div><div><h2>Six rules <em>before you touch a page.</em></h2></div></div>
+    <div class="cards">
+      <div class="rule"><div class="n">RULE 1</div><h4>Gates beat opinions</h4><p>If a gate disagrees with a brief or with the page as it stands, the gate wins. Fix the page, then flag the conflict. Authority order: gates → prompts → page-as-is.</p></div>
+      <div class="rule"><div class="n">RULE 2</div><h4>Done = GREEN at zero blockers</h4><p>"Looks finished" is not done. <code>gate_to_green.py</code> is the only thing that declares a page done — and only when every blocker is clear.</p></div>
+      <div class="rule"><div class="n">RULE 3</div><h4>Never invent a fact</h4><p>No made-up numbers, client counts, years, prices or certifications — anywhere, including schema, meta and alt text. Real figures come from the client, or they're left out.</p></div>
+      <div class="rule"><div class="n">RULE 4</div><h4>No corpus, no copy, no ship</h4><p>Every page is built from a real research corpus (Reddit + People-also-ask). Build it with <code>research_corpus.py</code> before writing a single line.</p></div>
+      <div class="rule"><div class="n">RULE 5</div><h4>Run the whole chain, every time</h4><p>Never stop after one gate. <code>full_audit.py</code> runs the entire per-page chain in one go and returns one verdict.</p></div>
+      <div class="rule"><div class="n">RULE 6</div><h4>Prove the build on 5–8 pages first</h4><p>Before producing 200+ pages, validate the template can clear the bar on a small sample. Don't write the whole library, then discover it fails uniqueness.</p></div>
+    </div>
+  </div></section>
+
+  <!-- TREE -->
+  <section class="tree-section"><div class="wrap">
+    <div class="tree-head"><div class="num">01 · The gate tree</div><div>
+      <h2>The full <em>gate tree.</em></h2>
+      <p class="lead">Expand a stage, then a group, then tap any gate to read what it does, its Google + AI impact, and how to run it. Legend: <span class="chip auto">AUTO</span> a script runs it · <span class="chip human">HUMAN</span> a person does it · <span class="chip agent">AGENT</span> run the named skill.</p>
+    </div></div>
+
+    <div class="tree-map" data-page-tree>
+      <div class="tree-root"><span></span><strong>SEO Quality Gates</strong></div>
+      <div class="tree-actions"><button type="button" data-tree="open">Expand all</button><button type="button" data-tree="close">Collapse all</button></div>
+
+      <!-- ============ GATE 1 — SCOPE ============ -->
+      <details class="tree-major" open><summary class="tree-major-summary"><span class="tree-label">Gate 1 · Before the page exists</span><strong>Scope &nbsp;—&nbsp; pick the right battles</strong><b>4 gates</b><i class="chev"></i></summary>
+        <div class="tree-children">
+          <details class="tree-branch" open><summary class="tree-branch-summary"><code>1.1</code><strong>Keyword-level gates</strong><b>4</b><i class="chev"></i></summary>
+            <div class="keyword-pill-cloud">
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>Keyword scope gate</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Only build pages for searches that can bring customers. Drops competitor brand names, company/legal-form names and navigational queries.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — brand/nav pages never rank and drag down whole-site quality.</p>
+                <p><strong>AI Search:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — a page on a rival's name is never the answer an assistant picks.</p>
+                <span class="run"><b>Run:</b> python3 keyword_scope_gate.py --json candidates.json --field kw</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-human"><span>"Does Google show businesses here?" gate</span><b>HUMAN</b></summary><div class="keyword-pill-meta">
+                <p class="what">Keep a keyword only if Google's top 3 <em>and</em> top 10 already show businesses like ours — proof the search leads to hiring, not reading.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — keeps us where ranking is actually winnable, not where Google wants Wikipedia.</p>
+                <p><strong>AI Search:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — assistants read the same intent: businesses on top ⇒ a business gets recommended.</p>
+                <span class="run"><b>How:</b> Semrush SERP Analysis, Google database only. Analyst confirms top-3 + top-10 consultancies before the keyword is kept.</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-human"><span>Ready-to-hire (buying-intent) filter</span><b>HUMAN</b></summary><div class="keyword-pill-meta">
+                <p class="what">Keep searches from people ready to hire ("X consultant/agency", "X near me", pricing). Drop how-tos, definitions and DIY queries.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — a commercial page ranking for a commercial search is exactly what Google rewards.</p>
+                <p><strong>AI Search:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — when someone asks an assistant for a provider, provider pages surface.</p>
+                <span class="run"><b>How:</b> Applied during keyword scoping / triage, per the buying-intent rule.</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-human"><span>Enquiry-first triage (EYS)</span><b>HUMAN</b></summary><div class="keyword-pill-meta">
+                <p class="what">Rank the survivors by expected enquiries per month and cap pages per service, producing the finite production list (default 200–400) plus a reserve pool.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — a focused set of strong pages outranks a sprawling set of thin ones.</p>
+                <p><strong>AI Search:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — assistants cite the clearest page per topic; fewer, stronger pages win.</p>
+                <span class="run"><b>How:</b> EYS scoring inside the master-page-list build (cluster caps applied).</span>
+              </div></details>
+
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ GATE 2 — PAGE ============ -->
+      <details class="tree-major g2"><summary class="tree-major-summary"><span class="tree-label">Gate 2 · Build the page right</span><strong>Page &nbsp;—&nbsp; the per-page chain</strong><b>10 + 36</b><i class="chev"></i></summary>
+        <div class="tree-children">
+
+          <details class="tree-branch"><summary class="tree-branch-summary"><code>2.1</code><strong>Per-page chain (runs in this order)</strong><b>10</b><i class="chev"></i></summary>
+            <p class="lead" style="font-size:15px;margin:10px 0 0 18px">One command runs all of it:</p>
+            <div class="cmd" style="margin-left:18px"><span class="c">python3</span> full_audit.py --page &lt;hub.html&gt; --serp serp.json --research-dir ./research --cluster &lt;slug&gt; --mode deploy</div>
+            <div class="keyword-pill-cloud">
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>0 · De-invention (no invented data)</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Runs first. Flags any fabricated number, count, year, price, certificate or named entity — in copy, schema, meta and alt text.</p>
+                <p><strong>Google:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — fabricated claims erode trust signals and risk a flag.</p>
+                <p><strong>AI Search:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — assistants avoid sources that look made-up; accuracy keeps you quotable.</p>
+                <span class="run"><b>Run:</b> python3 deinvent_gate.py --pages &lt;page.html&gt;</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>1 · Depth &amp; detail benchmark</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Real substance, body in the 1,500–1,800-word band; no award/cert/tool possession claims; invented-data scan.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — thin pages don't rank; substantial honest pages match Helpful Content.</p>
+                <p><strong>AI Search:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — depth gives an assistant something concrete to lift and attribute.</p>
+                <span class="run"><b>Run:</b> python3 benchmark_gate.py --pages &lt;page.html&gt; --lang en</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>1b · Topical depth / framework parity</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Industry frameworks are explained at parity with the big consultancies — but never claimed as owned, used or accredited.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — topical completeness is core to ranking on expert subjects.</p>
+                <p><strong>AI Search:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — covering the expected entities makes the page a complete, citable answer.</p>
+                <span class="run"><b>Run:</b> python3 topical_depth_gate.py --pages &lt;page.html&gt; --cluster &lt;slug&gt;</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-human"><span>2 · Substance blocks 4+1</span><b>HUMAN</b></summary><div class="keyword-pill-meta">
+                <p class="what">Each hub carries exactly 5 human-written blocks: misdiagnosis · methodology · outcome · cost · market. The script checks structure; a person must fill them before deploy.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — first-hand experience is the first "E" in E-E-A-T.</p>
+                <p><strong>AI Search:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — specific lived detail found nowhere else is exactly what gets quoted.</p>
+                <span class="run"><b>Run:</b> python3 substance_block_gate.py --pages &lt;page.html&gt; --mode deploy</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>2b · Google Search Essentials (G1–G11)</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Google's own published rulebook: honest title, named author, no placeholder text, no keyword stuffing, no hidden text, not thin.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — this is literally Google's checklist; breaking it risks a penalty.</p>
+                <p><strong>AI Search:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — the same hygiene makes a page trustworthy enough to rely on.</p>
+                <span class="run"><b>Run:</b> python3 google_essentials_gate.py --pages &lt;page.html&gt; --lang en</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>2c · Top bar matches homepage</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Header, logo and footer match the site homepage exactly (desktop + mobile); page-local anchor links may adapt.</p>
+                <p><strong>Google:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — consistent navigation signals a real, maintained site.</p>
+                <p><strong>AI Search:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — a coherent site reads as an established, authoritative source.</p>
+                <span class="run"><b>Run:</b> python3 topbar_match_gate.py --pages &lt;page.html&gt;</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>2d · UX — mobile + low cognitive effort</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Centred on mobile, real media queries, 16px inputs (no iOS zoom), section spacing, comfortable line length. Holistic readability judged by the benchmark skill.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — mobile usability is a direct ranking factor.</p>
+                <p><strong>AI Search:</strong> <span class="lvl i"><span class="d"></span>Indirect</span> — a clean, ordered page is easier for everything to parse.</p>
+                <span class="run"><b>Run:</b> python3 ux_gate.py --pages &lt;page.html&gt;  &nbsp;(+ seo-page-benchmark for the holistic check)</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>3b · AI-Search (GEO) readiness ≥85</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Scores citation-readiness for ChatGPT, Gemini, Claude, Perplexity and Google AI Overviews — answer up top, extractable structure, specific facts, schema. Must score ≥85/100.</p>
+                <p><strong>Google:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — Google's AI Overviews use the same signals.</p>
+                <p><strong>AI Search:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — this is the core lever for getting named in an AI answer.</p>
+                <span class="run"><b>Run:</b> python3 ai_search_gate.py --pages &lt;page.html&gt; --lang en --min-score 85</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>4 · Content relevance (R16)</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">The copy must be built from, and cover, the page's research corpus (real Reddit + People-also-ask questions, pain points, terminology). No corpus → blocked.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — answering the real questions is matching intent, the biggest ranking lever.</p>
+                <p><strong>AI Search:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — a page that already holds the answer is the natural thing to quote.</p>
+                <span class="run"><b>Run:</b> python3 content_relevance_gate.py --page &lt;page.html&gt; --research-dir ./research</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-agent"><span>5 · seo-page-benchmark 100/100</span><b>AGENT</b></summary><div class="keyword-pill-meta">
+                <p class="what">Final LLM scorecard across 9 weighted dimensions (content, schema, E-E-A-T, links, speed, accessibility, conversion, AI-readiness, indexability). Must be 100/100 to ship.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — one final confirmation every ranking factor is in place.</p>
+                <p><strong>AI Search:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — includes a dedicated AI-readiness score so nothing ships under-optimised.</p>
+                <span class="run"><b>Run:</b> the <code>seo-page-benchmark</code> skill (LLM scorecard — can't be subprocessed).</span>
+              </div></details>
+
+            </div>
+          </details>
+
+          <details class="tree-branch"><summary class="tree-branch-summary"><code>2.2</code><strong>36-check inspection · Compliance — keeps you IN the index</strong><b>20</b><i class="chev"></i></summary>
+            <p class="lead" style="font-size:14px;margin:10px 0 0 18px">All 20 run automatically inside step 3 of <code style="color:var(--purple)">full_audit.py</code> (runner.py). Dots = impact on Google · AI.</p>
+            <div class="keyword-pill-cloud">
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>A · Says something different</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Not a near-copy of another page (≥50% unique).</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span> — duplicates get buried and AI won't quote a copy.</p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>B · Not a doorway page</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">At least 3 real sections of content, not an empty shell.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>C · Unique page title</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">A clear title no other page repeats — the results headline.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>D · Unique search snippet</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Meta description set + unique (140–160 chars) — drives clicks.</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl i"><span class="d"></span>Indirect</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>E · One clear headline</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Exactly one H1, unique across the site.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>F · Genuinely local (location pages)</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">A city page really talks about that place, not a swapped name.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>G · Genuinely on-sector</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">An industry page truly speaks to that industry.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>H · Shows real expertise &amp; trust</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Named author + signs of know-how + trust markers (E-E-A-T).</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>I · Well-linked internally</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">≥3 links in, ≥4 links out to relevant pages.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>J · Google is allowed to index it</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Canonical set, in sitemap, not noindexed or robots-blocked.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span> — no index, no rank or citation.</p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>K · Accurate structured data</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Schema present and matching the visible content.</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>L · Every image described</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Real alt text on every image (no placeholders).</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl i"><span class="d"></span>Indirect</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>M · Loads fast &amp; smooth</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Core Web Vitals: LCP &lt;2.5s · INP &lt;200ms · CLS &lt;0.1.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl i"><span class="d"></span>Indirect</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>N · Secure &amp; tidy address</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">HTTPS + one clean canonical URL.</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl i"><span class="d"></span>Indirect</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>O · No keyword stuffing</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Target phrase not over-repeated vs the hub baseline.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>P · Clear contact form in view</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Full enquiry form in the hero and at the bottom (only there).</p><p><strong>Google</strong> <span class="lvl i"><span class="d"></span>Indirect</span> · <strong>AI</strong> <span class="lvl i"><span class="d"></span>Indirect</span> — this is your conversion lever.</p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>V · Headline fits on mobile</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Long compound words don't overflow the phone screen.</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl i"><span class="d"></span>Indirect</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>WC · Edges line up</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Hero and all sections share one content width.</p><p><strong>Google</strong> <span class="lvl i"><span class="d"></span>Indirect</span> · <strong>AI</strong> <span class="lvl i"><span class="d"></span>Indirect</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>SC · Real site furniture</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Sticky logo nav + footer present — a genuine site, not a thin landing page.</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>IM · At least three real images</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Genuine, relevant images — never stock filler.</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+            </div>
+          </details>
+
+          <details class="tree-branch"><summary class="tree-branch-summary"><code>2.3</code><strong>36-check inspection · Ranking — pushes you to the TOP 3</strong><b>16</b><i class="chev"></i></summary>
+            <p class="lead" style="font-size:14px;margin:10px 0 0 18px">The 16 signals that separate page one from position one — and that AI actually cites.</p>
+            <div class="keyword-pill-cloud">
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R1 · Deep enough to be the best answer</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">≥1,500 words of real content so the page can out-answer rivals.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R2 · Right format for the search</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Matches the page type Google shows for the query.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R3 · Covers the key topics</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">≥70% of the entities Google expects on the subject.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R4 · Answers the common questions</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Tackles ≥4 "People also ask" questions.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R5 · Snippet-ready answers</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Top FAQs answered in 40–60 words — the answer-box format.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R6 · Backed by your strongest pages</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Linked from the hub, passing authority where it's needed.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R7 · Top-tier speed</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Even faster targets than the basics — a tie-breaker near the top.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl i"><span class="d"></span>Indirect</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R8 · Rich structured data</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Service + FAQ (+ LocalBusiness for geo) for richer results.</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R9 · More than just text</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">≥1 image plus a table or diagram.</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R10 · A named, credible author</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">A real person stands behind the content (byline or Person schema).</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R11 · Comparisons where useful</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Compares options for comparative queries.</p><p><strong>Google</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span> — assistants love clear comparisons.</p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R12 · Something only you can offer</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Original data, a method or first-hand insight (client-supplied, never invented).</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R13 · Strong local relevance</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Deeper genuine local detail to actually win the local search.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R14 · Strong sector relevance</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Deep, specific industry language proving you work in the field.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl h"><span class="d"></span>Helps</span></p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R15 · A clear next step &amp; proof</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Buying-intent CTA above the fold + social proof.</p><p><strong>Google</strong> <span class="lvl i"><span class="d"></span>Indirect</span> · <strong>AI</strong> <span class="lvl i"><span class="d"></span>Indirect</span> — turns rankings into enquiries.</p></div></details>
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>R16 · Built on real research</span><b>AUTO</b></summary><div class="keyword-pill-meta"><p class="what">Grounded in the actual questions and language people use online.</p><p><strong>Google</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI</strong> <span class="lvl s"><span class="d"></span>Strong</span></p></div></details>
+            </div>
+          </details>
+
+        </div>
+      </details>
+
+      <!-- ============ GATE 3 — CORPUS ============ -->
+      <details class="tree-major g3"><summary class="tree-major-summary"><span class="tree-label">Gate 3 · Check the whole set</span><strong>Corpus &nbsp;—&nbsp; before the sitemap ships</strong><b>4 gates</b><i class="chev"></i></summary>
+        <div class="tree-children">
+          <details class="tree-branch"><summary class="tree-branch-summary"><code>3.1</code><strong>Whole-set gates</strong><b>4</b><i class="chev"></i></summary>
+            <div class="keyword-pill-cloud">
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>Index-readiness gate</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Set-level near-duplicate scan + unique-substance floor + a "fewer-substantial-pages" verdict. Prints a Uniqueness Score per page (pass ≥50).</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — near-copies compete with each other and get filtered.</p>
+                <span class="run"><b>Run:</b> python3 index_readiness_gate.py --dir &lt;pages_folder&gt;</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-human"><span>Uniqueness threshold (master rule)</span><b>HUMAN</b></summary><div class="keyword-pill-meta">
+                <p class="what">Per-cluster median ≥50% AND ≥80% of pages individually pass. Validate on a 5–8 page sample <em>before</em> building the full set.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — distinct pages each get their own chance to rank/be cited.</p>
+                <span class="run"><b>How:</b> Read the index_readiness output; if the sample fails, fix the template — don't write 200 pages first.</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-agent"><span>Corpus gate (Gate 3 of 4)</span><b>AGENT</b></summary><div class="keyword-pill-meta">
+                <p class="what">All-pairs near-duplicates, keyword cannibalisation, orphan/click-depth/starved money-page checks, and keyword↔page map drift. MAX MODE — 100/100 to ship.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — one page per topic keeps your ranking power concentrated.</p>
+                <span class="run"><b>Run:</b> the <code>seo-corpus-gate</code> skill.</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-auto"><span>Indexation hygiene</span><b>AUTO</b></summary><div class="keyword-pill-meta">
+                <p class="what">Site-wide plumbing: www↔non-www 301, /sitemap/ noindexed, default CMS pages removed.</p>
+                <p><strong>Google:</strong> <span class="lvl h"><span class="d"></span>Helps</span> · <strong>AI:</strong> <span class="lvl i"><span class="d"></span>Indirect</span> — removes messy signals that waste crawl budget.</p>
+                <span class="run"><b>Run:</b> python3 indexation_hygiene_gate.py --site-root &lt;dir&gt; --base-url https://client.com.au</span>
+              </div></details>
+
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ============ GATE 4 — LIVE ============ -->
+      <details class="tree-major g4"><summary class="tree-major-summary"><span class="tree-label">Gate 4 · After launch</span><strong>Live &nbsp;—&nbsp; keep winning</strong><b>4 ops</b><i class="chev"></i></summary>
+        <div class="tree-children">
+          <details class="tree-branch"><summary class="tree-branch-summary"><code>4.1</code><strong>Post-publish operations</strong><b>4</b><i class="chev"></i></summary>
+            <div class="keyword-pill-cloud">
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-agent"><span>Indexation rescue</span><b>AGENT</b></summary><div class="keyword-pill-meta">
+                <p class="what">Pull the real index state of every URL from Search Console, fix the stuck ones (Crawled / Discovered – not indexed), push via IndexNow + sitemap, re-request indexing.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI:</strong> <span class="lvl s"><span class="d"></span>Strong</span> — not indexed = neither ranked nor cited.</p>
+                <span class="run"><b>Run:</b> the <code>seo-indexation-rescue</code> skill. Cost: GSC URL Inspection is free (~2,000/day).</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-agent"><span>Rank war (page 2 → position 1)</span><b>AGENT</b></summary><div class="keyword-pill-meta">
+                <p class="what">An ongoing loop that watches each page's position and strengthens the ones close to the top until they break in.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — most traffic and most AI citations go to the top 3.</p>
+                <span class="run"><b>Run:</b> the <code>seo-rank-war</code> skill.</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-agent"><span>Link earning</span><b>AGENT</b></summary><div class="keyword-pill-meta">
+                <p class="what">A prioritised plan to earn links from reputable sites — the outside authority on-page work can't manufacture.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — trusted links remain a top authority signal.</p>
+                <span class="run"><b>Run:</b> the <code>seo-link-earning</code> skill.</span>
+              </div></details>
+
+              <details class="keyword-pill-detail"><summary class="keyword-pill t-agent"><span>Local map pack (local clients)</span><b>AGENT</b></summary><div class="keyword-pill-meta">
+                <p class="what">Google Business Profile, review velocity, and consistent name/address/phone everywhere, so you appear in the map 3-pack above the blue links.</p>
+                <p><strong>Google:</strong> <span class="lvl s"><span class="d"></span>Strong</span> · <strong>AI:</strong> <span class="lvl h"><span class="d"></span>Helps</span> — the map pack is prime space with its own rules.</p>
+                <span class="run"><b>Run:</b> the <code>local-seo-map-pack</code> skill.</span>
+              </div></details>
+
+            </div>
+          </details>
+        </div>
+      </details>
+
+    </div>
+  </div></section>
+
+  <!-- DEFINITION OF DONE -->
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="num">02 · Done</div><div><h2>What "<em>done</em>" means.</h2><p class="lead">A page is done only when the green-gate harness says so — not when it looks finished.</p></div></div>
+    <div class="cmd"><span class="c">python3</span> gate_to_green.py &lt;pages_dir&gt; --hub &lt;hub.html&gt; --serp serp.json --research-dir ./research --out ./gate-report</div>
+    <p style="color:var(--muted);margin:10px 0 16px">It writes <code style="color:var(--purple);font-weight:800">sitemap.xml</code> only when every page is GREEN. The consolidated verdict from <code style="color:var(--purple);font-weight:800">full_audit.py</code> uses these marks:</p>
+    <table class="tbl">
+      <tr><th>Mark</th><th>Status</th><th>Meaning &amp; what to do</th></tr>
+      <tr><td><b>✓</b></td><td><b>PASS</b></td><td>Gate cleared. Nothing to do.</td></tr>
+      <tr><td><b>✗</b></td><td><b>FAIL</b></td><td>Hard blocker. Fix the page and re-run — this flips the whole verdict to FAIL.</td></tr>
+      <tr><td><b>▲</b></td><td><b>BLOCKED</b></td><td>Missing an input (usually the research corpus). Supply it with <code>research_corpus.py</code>, then re-run.</td></tr>
+      <tr><td><b>→</b></td><td><b>MANUAL</b></td><td>Agent step — run the named skill (e.g. seo-page-benchmark) before declaring done.</td></tr>
+      <tr><td><b>–</b></td><td><b>SKIP</b></td><td>Not applicable to this page (e.g. a geo check on a non-geo page).</td></tr>
+    </table>
+  </div></section>
+
+  <!-- INPUTS -->
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="num">03 · Inputs</div><div><h2>Have these <em>before you start.</em></h2></div></div>
+    <div class="cards">
+      <div class="rule"><div class="n">BRAND</div><h4>Client brand kit</h4><p>Real logo, colours, font and at least 3 real photos. Never stock or AI-generated imagery.</p></div>
+      <div class="rule"><div class="n">FACTS</div><h4>Client facts sheet</h4><p>The numbers only the client can give — years in business, client count, certifications, prices. These fill the substance blocks and any stat. No fact ⇒ omit it.</p></div>
+      <div class="rule"><div class="n">KEYWORDS</div><h4>Seed keyword list + Semrush</h4><p>A starting keyword set and Semrush access (UK/AU database). Semrush is the only SEO data tool — never Ahrefs.</p></div>
+      <div class="rule"><div class="n">CORPUS</div><h4>Per-page research corpus</h4><p>Build it before writing: <code>python3 research_corpus.py --topic "office fit out" --location "Sydney" --slug office-fit-out-sydney --out-dir ./research</code></p></div>
+    </div>
+  </div></section>
+
+  <!-- TOOLKIT -->
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="num">04 · Toolkit</div><div><h2>The <em>scripts &amp; skills.</em></h2><p class="lead">Everything lives in <code style="color:var(--purple);font-weight:800">Sales/_templates/seo-page-gate-runner/</code> unless noted.</p></div></div>
+    <table class="tbl">
+      <tr><th>Tool</th><th>What it does</th><th>Type</th></tr>
+      <tr><td><code>full_audit.py</code></td><td>Runs the entire per-page gate chain in one go; returns one verdict.</td><td>script</td></tr>
+      <tr><td><code>gate_to_green.py</code></td><td>The "is it done?" harness; writes the sitemap only at GREEN.</td><td>script</td></tr>
+      <tr><td><code>runner.py</code></td><td>The 36-check gate-runner (compliance + ranking).</td><td>script</td></tr>
+      <tr><td><code>compare.py</code></td><td>Head-to-head: compare 2+ pages on every check. <code>--pages a.html b.html --hub hub.html</code></td><td>script</td></tr>
+      <tr><td><code>research_corpus.py</code></td><td>Builds the Reddit + PAA research corpus for a page. <b>(in the seo-client-setup skill)</b></td><td>script</td></tr>
+      <tr><td><code>content_relevance_gate.py</code></td><td>R16 — copy vs corpus. <b>(in the seo-client-setup skill)</b></td><td>script</td></tr>
+      <tr><td><b>seo-page-benchmark</b></td><td>Final 100/100 LLM scorecard, 9 dimensions.</td><td>skill</td></tr>
+      <tr><td><b>seo-corpus-gate</b></td><td>Whole-set QA: duplicates, cannibalisation, orphans.</td><td>skill</td></tr>
+      <tr><td><b>seo-indexation-rescue</b></td><td>Get every page indexed (Search Console).</td><td>skill</td></tr>
+      <tr><td><b>seo-rank-war</b> · <b>seo-link-earning</b> · <b>local-seo-map-pack</b></td><td>Post-publish: climb to top 3, earn links, win the map pack.</td><td>skills</td></tr>
+      <tr><td><b>seo-geo-standard-cycle</b></td><td>Build a single ranking page end-to-end through the 10-phase cycle.</td><td>skill</td></tr>
+      <tr><td><b>seo-client-setup</b></td><td>Onboard a client + mass-produce location pages + run the retainer.</td><td>skill</td></tr>
+    </table>
+  </div></section>
+
+  <!-- FAILURE MODES + AU NOTE -->
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="num">05 · Watch out</div><div><h2>Failure modes &amp; <em>the AU note.</em></h2></div></div>
+    <div class="cards">
+      <div class="rule"><div class="n">TRAP 1</div><h4>Building the library before proving it</h4><p>Don't write 200 pages then test uniqueness. Validate the template on 5–8 pages first (Rule 6). This is the single most expensive mistake.</p></div>
+      <div class="rule"><div class="n">TRAP 2</div><h4>Thin "service × city" sprawl</h4><p>Programmatic location pages stay 89–95% un-indexed if they're thin. Fewer pages with real substance and real case studies beat volume every time.</p></div>
+      <div class="rule"><div class="n">TRAP 3</div><h4>Inventing data to hit uniqueness</h4><p>Pages can pass uniqueness with fabricated figures — and fail the de-invention gate. Hit uniqueness with genuine service-specific qualitative detail, not invented numbers.</p></div>
+      <div class="rule"><div class="n">AU LOCALE</div><h4>Run the English variants</h4><p><code>full_audit.py</code> defaults some sub-gates to German. For AU/English pages, run them with <code>--lang en</code> (google_essentials, ai_search, benchmark) and use the Semrush UK/AU database.</p></div>
+      <div class="rule"><div class="n">COST</div><h4>State cost before paid calls</h4><p>Semrush units (~1,500–3,000 for a 200-page scope), Firecrawl/Serper for corpora. GSC URL Inspection is free (~2,000/day). Always quote the expected cost first.</p></div>
+      <div class="rule"><div class="n">GOVERNANCE</div><h4>The gate is supreme</h4><p>When a gate conflicts with the brief, satisfy the gate, then flag the conflict and how you resolved it. Nothing ships until every applicable gate is green.</p></div>
+    </div>
+  </div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <b>Digital Movement AU</b> · SEO Quality-Gate Handoff · Scope → Page → Corpus → Live · the per-page chain runs via <b>full_audit.py</b>, "done" is decided by <b>gate_to_green.py</b> (GREEN only at zero blockers). &nbsp;Companion reference with exact thresholds: <b>seo-quality-gates-overview.html</b>.
+</div></footer>
+
+<script>
+const progress=document.getElementById('progress');
+function tick(){const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;progress.style.width=(max?h.scrollTop/max*100:0)+'%';}
+addEventListener('scroll',tick,{passive:true});tick();
+document.querySelector('[data-tree="open"]').addEventListener('click',()=>document.querySelectorAll('[data-page-tree] details').forEach(d=>d.open=true));
+document.querySelector('[data-tree="close"]').addEventListener('click',()=>document.querySelectorAll('[data-page-tree] details').forEach(d=>d.open=false));
+</script>
+</body>
+</html>

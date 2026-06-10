@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>SEO Page Quality Gates — Full Overview · Digital Movement</title>
+<style>
+  :root{
+    --ink:#0e1320; --ink2:#3c4458; --muted:#6b7385;
+    --bg:#f6f7fa; --card:#ffffff; --line:#e6e9f0;
+    --accent:#2563eb; --accent2:#7c3aed;
+    --green:#0f9d58; --amber:#c77700; --red:#d23b3b;
+    --mono:'SF Mono',ui-monospace,Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;z-index:99;transition:width .1s}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px 90px}
+  header{padding:64px 0 36px;border-bottom:1px solid var(--line);margin-bottom:44px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  .brand .dot{width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .brand span{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  h1{font-size:clamp(28px,4.5vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.12}
+  .sub{margin-top:14px;font-size:16px;color:var(--muted);max-width:640px}
+  .law{margin-top:20px;display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:9px 16px;font-size:13.5px;font-weight:600}
+  .law b{color:#9db9ff}
+  section{margin-bottom:52px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  section.in{opacity:1;transform:none}
+  .stage{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .stage .n{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:3px 9px;letter-spacing:.06em;white-space:nowrap}
+  h2{font-size:22px;font-weight:750;letter-spacing:-.01em}
+  .note{font-size:14px;color:var(--muted);margin:6px 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(14,19,32,.05)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:#fafbfd;padding:11px 16px;border-bottom:1px solid var(--line)}
+  td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#f8faff}
+  td:first-child{font-weight:650;color:var(--ink);white-space:nowrap}
+  .id{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);background:#eef3ff;border-radius:5px;padding:2px 7px;display:inline-block}
+  .id.r{color:var(--accent2);background:#f3eeff}
+  .pill{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .pill.block{background:#fdecec;color:var(--red)}
+  .pill.drop{background:#fff4e2;color:var(--amber)}
+  .pill.ok{background:#e8f6ee;color:var(--green)}
+  h3{font-size:15px;font-weight:750;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  h3 .tag{font-size:11px;font-weight:700;letter-spacing:.07em;border-radius:6px;padding:3px 9px}
+  h3 .tag.c{background:#eef3ff;color:var(--accent)}
+  h3 .tag.k{background:#f3eeff;color:var(--accent2)}
+  footer{border-top:1px solid var(--line);padding-top:22px;font-size:13px;color:var(--muted)}
+  footer b{color:var(--ink2)}
+  @media(max-width:640px){
+    .wrap{padding:0 16px 60px;text-align:left}
+    td,th{padding:9px 10px}
+    td:first-child{white-space:normal}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="pb"></div>
+<div class="wrap">
+
+<header>
+  <div class="brand"><div class="dot"></div><span>Digital Movement · SEO Production System</span></div>
+  <h1>SEO Page Quality Gates<br>— the full stack</h1>
+  <p class="sub">Every gate a page passes before, during and after production. The per-page chain runs automatically in one go via <code style="font-family:var(--mono);font-size:13px">full_audit.py</code>; "done" is decided by <code style="font-family:var(--mono);font-size:13px">gate_to_green.py</code> — GREEN only at zero blockers.</p>
+  <div class="law">Governance: <b>gates &gt; prompts &gt; page-as-is</b> · nothing ships until every applicable gate is green</div>
+</header>
+
+<section>
+  <div class="stage"><span class="n">STAGE 0</span><h2>Before any page exists — keyword scope</h2></div>
+  <p class="note">Bad keywords never become pages. These run on the keyword list, not on HTML.</p>
+  <div class="card"><table>
+    <tr><th style="width:26%">Gate</th><th>What it checks</th><th style="width:16%">On fail</th></tr>
+    <tr><td>Keyword scope gate</td><td>No competitor / brand / company-name keywords (legal forms gmbh·ag, brand denylist, &amp;-brands). Off-topic token collisions get flagged for client review, not auto-dropped.</td><td><span class="pill drop">DROPPED</span></td></tr>
+    <tr><td>SERP consultancy gate</td><td>Every kept keyword shows consultancies in the Google top 3 <b>and</b> top 10 (Semrush SERP, Google only — never Bing/DDG).</td><td><span class="pill drop">DROPPED</span></td></tr>
+    <tr><td>Buying-intent filter</td><td>Only keywords with real agency-service buying intent (services, consultant, locations, pricing). No how-tos, definitions or DIY queries.</td><td><span class="pill drop">DROPPED</span></td></tr>
+    <tr><td>EYS enquiry triage</td><td>Ranks gate-passers by expected enquiries/month with per-cluster caps → finite production list (default 400) + reserve pool.</td><td><span class="pill drop">RESERVE</span></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="stage"><span class="n">STAGE 1</span><h2>Per-page audit chain (runs automatically, in order)</h2></div>
+  <p class="note">A page is never "done" after one gate — the whole chain runs in one command and reports a single consolidated verdict.</p>
+  <div class="card"><table>
+    <tr><th style="width:5%">#</th><th style="width:24%">Gate</th><th>What it checks</th><th style="width:13%">Ship?</th></tr>
+    <tr><td>1</td><td>Benchmark gate</td><td>Structure + detail vs the depth benchmark (body 1,500–1,800 words). U1a/U1b: no credential/cert/tool possession claims. D1: invented-data scan. Topical depth: frameworks explained, never claimed as owned.</td><td><span class="pill block">BLOCKER</span></td></tr>
+    <tr><td>2</td><td>Substance blocks 4+1</td><td>Hubs carry exactly 5 HUMAN-INSERT blocks: misdiagnosis · methodology · outcome · cost · market. No AI fill, no missing block, no unfilled placeholder.</td><td><span class="pill block">BLOCKER</span></td></tr>
+    <tr><td>2b</td><td>Google Essentials G1–G11</td><td>Google's own published guidance: title/H1 honesty · who-created-it · date honesty · original value · no placeholders/sloppiness · no padding · descriptive title · sourcing · no keyword stuffing · not thin · no hidden text.</td><td><span class="pill block">BLOCKER</span></td></tr>
+    <tr><td>3</td><td>36-check gate-runner</td><td>20 compliance + 16 ranking checks (full list below). Refuses to write sitemap.xml until all pages green.</td><td><span class="pill block">BLOCKER</span></td></tr>
+    <tr><td>3b</td><td>AI-Search / GEO gate</td><td>Citation-readiness for ChatGPT, Gemini, Claude, Perplexity and Google AI Overviews. Threshold ≥ 85/100. No snake oil — structure, extractability, entity consistency.</td><td><span class="pill block">BLOCKER</span></td></tr>
+    <tr><td>4</td><td>Content relevance (R16)</td><td>Copy is built from and covers the page's research corpus (Reddit + People-Also-Ask: real questions, pain points, terminology). No corpus → no copy → no ship.</td><td><span class="pill block">BLOCKER</span></td></tr>
+    <tr><td>5</td><td>seo-page-benchmark</td><td>LLM scorecard across 9 weighted dimensions: Indexability · Content Quality · Schema · E-E-A-T · Internal Linking · Accessibility · Performance · AI Readiness · Conversion. Hard gate <b>100/100</b>.</td><td><span class="pill block">BLOCKER</span></td></tr>
+  </table></div>
+
+  <h3>Standalone per-page gates (run alongside the chain)</h3>
+  <div class="card"><table>
+    <tr><th style="width:24%">Gate</th><th>What it checks</th><th style="width:13%">Ship?</th></tr>
+    <tr><td>Top-bar match</td><td>Page nav matches the site homepage exactly (style, buttons, logo — desktop + mobile). Page-local anchor links are allowed to adapt.</td><td><span class="pill block">BLOCKER</span></td></tr>
+    <tr><td>UX gate</td><td>UX-1 mobile: centred + section spacing + viewport meta + 16px form inputs (no iOS zoom). UX-2 readability: line length, body text size, heading hierarchy.</td><td><span class="pill block">BLOCKER</span></td></tr>
+    <tr><td>De-invent gate</td><td>Strips/flags fabricated numbers, stats, years, client counts, prices — the never-invent-data rule applied to copy, schema, meta and alt text.</td><td><span class="pill block">BLOCKER</span></td></tr>
+    <tr><td>Visual QA (agent)</td><td>Screenshot + self-critique at desktop AND mobile. Hero fits the first viewport (1440×900). Hero eyebrow + lead speak about the same topic as the H1.</td><td><span class="pill block">BLOCKER</span></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="stage"><span class="n">DETAIL</span><h2>The 36 checks inside the gate-runner</h2></div>
+
+  <h3><span class="tag c">COMPLIANCE · 20 CHECKS</span> keeps the page IN the index</h3>
+  <div class="card"><table>
+    <tr><th style="width:8%">ID</th><th style="width:34%">Check</th><th>Bar</th></tr>
+    <tr><td><span class="id">A</span></td><td>Uniqueness vs hub + nearest sibling</td><td>≥ 50% bigram-unique</td></tr>
+    <tr><td><span class="id">B</span></td><td>Not a doorway page</td><td>≥ 3 substantive sections (≥ 150 words each)</td></tr>
+    <tr><td><span class="id">C</span></td><td>Title</td><td>set + globally unique site-wide</td></tr>
+    <tr><td><span class="id">D</span></td><td>Meta description</td><td>set + unique + 140–160 chars</td></tr>
+    <tr><td><span class="id">E</span></td><td>H1</td><td>exactly one + globally unique</td></tr>
+    <tr><td><span class="id">F</span></td><td>Geo-page local relevance</td><td>≥ 2 of 4 local signals</td></tr>
+    <tr><td><span class="id">G</span></td><td>Sector-page relevance</td><td>≥ 2 of 4 sector signals</td></tr>
+    <tr><td><span class="id">H</span></td><td>E-E-A-T</td><td>≥ 2 of: author byline / trust / expertise</td></tr>
+    <tr><td><span class="id">I</span></td><td>Internal linking</td><td>≥ 3 inbound · ≥ 4 outbound</td></tr>
+    <tr><td><span class="id">J</span></td><td>Indexability</td><td>canonical + in sitemap + not noindexed + not robots-blocked</td></tr>
+    <tr><td><span class="id">K</span></td><td>Schema accuracy</td><td>present + matches visible content</td></tr>
+    <tr><td><span class="id">L</span></td><td>Alt text</td><td>every image, no placeholders</td></tr>
+    <tr><td><span class="id">M</span></td><td>Core Web Vitals</td><td>LCP &lt; 2.5s · INP &lt; 200ms · CLS &lt; 0.1</td></tr>
+    <tr><td><span class="id">N</span></td><td>HTTPS + canonical hygiene</td><td>absolute https canonical</td></tr>
+    <tr><td><span class="id">O</span></td><td>No keyword stuffing</td><td>density sane vs hub baseline</td></tr>
+    <tr><td><span class="id">P</span></td><td>Hero contact form</td><td>full form in hero (Name·Phone·Email·Enquiry) + 2nd at bottom; forms only there; desktop two-column</td></tr>
+    <tr><td><span class="id">V</span></td><td>Mobile H1 overflow-safe</td><td>long German compound words don't break the layout</td></tr>
+    <tr><td><span class="id">WC</span></td><td>Width coherence</td><td>hero + all sections share ONE content max-width</td></tr>
+    <tr><td><span class="id">SC</span></td><td>Site chrome</td><td>sticky logo nav + footer present</td></tr>
+    <tr><td><span class="id">IM</span></td><td>Imagery</td><td>≥ 3 real content images</td></tr>
+  </table></div>
+
+  <h3><span class="tag k">RANKING · 16 CHECKS</span> gets the page to TOP 3</h3>
+  <div class="card"><table>
+    <tr><th style="width:8%">ID</th><th style="width:34%">Check</th><th>Bar</th></tr>
+    <tr><td><span class="id r">R1</span></td><td>Topical depth</td><td>≥ 1,500 content words</td></tr>
+    <tr><td><span class="id r">R2</span></td><td>Intent-format match</td><td>page format matches what Google shows for the query</td></tr>
+    <tr><td><span class="id r">R3</span></td><td>Entity coverage</td><td>≥ 70% of SERP-derived entities</td></tr>
+    <tr><td><span class="id r">R4</span></td><td>People-Also-Ask coverage</td><td>≥ 4 questions answered</td></tr>
+    <tr><td><span class="id r">R5</span></td><td>Featured-snippet structure</td><td>top 2 FAQs answered in 40–60 words</td></tr>
+    <tr><td><span class="id r">R6</span></td><td>Internal-link weight</td><td>inbound links incl. ≥ 1 from the hub</td></tr>
+    <tr><td><span class="id r">R7</span></td><td>Ranking-grade CWV</td><td>LCP &lt; 1.5s · INP &lt; 100ms · CLS &lt; 0.05</td></tr>
+    <tr><td><span class="id r">R8</span></td><td>Schema enrichment</td><td>Service + FAQPage (+ LocalBusiness for geo)</td></tr>
+    <tr><td><span class="id r">R9</span></td><td>Multimodal content</td><td>≥ 1 content image + (table OR svg diagram)</td></tr>
+    <tr><td><span class="id r">R10</span></td><td>Author E-E-A-T</td><td>byline OR Person schema</td></tr>
+    <tr><td><span class="id r">R11</span></td><td>Comparison content</td><td>present for comparative queries</td></tr>
+    <tr><td><span class="id r">R12</span></td><td>Original data</td><td>methodology / proprietary stat — client-supplied, never invented</td></tr>
+    <tr><td><span class="id r">R13</span></td><td>Geo ranking-grade relevance</td><td>≥ 3 of 5 signals</td></tr>
+    <tr><td><span class="id r">R14</span></td><td>Sector ranking-grade relevance</td><td>≥ 4 of 6 signals</td></tr>
+    <tr><td><span class="id r">R15</span></td><td>Buying-intent CTA + social proof</td><td>CTA above the fold</td></tr>
+    <tr><td><span class="id r">R16</span></td><td>Research-grounded copy</td><td>covers the Reddit/PAA corpus — hard blocker</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="stage"><span class="n">STAGE 2</span><h2>Whole-set gates — before the sitemap ships</h2></div>
+  <p class="note">Per-page green is not enough; the set has to be healthy as a whole.</p>
+  <div class="card"><table>
+    <tr><th style="width:26%">Gate</th><th>What it checks</th><th style="width:18%">Bar</th></tr>
+    <tr><td>Index-readiness gate</td><td>Set-level near-duplicates + unique substance + "fewer-substantial-pages" verdict. Prints the Uniqueness Score per page.</td><td>Score ≥ 50</td></tr>
+    <tr><td>Uniqueness threshold</td><td>Per-cluster median ≥ 50% AND ≥ 80% of pages individually pass. Validated on a 5–8 page sample BEFORE building the full set.</td><td>Both conditions</td></tr>
+    <tr><td>Corpus gate (Gate 3 of 4)</td><td>All-pairs near-duplicates · keyword cannibalisation · orphans / click-depth / starved money pages · keyword↔page map drift.</td><td>MAX MODE 100/100</td></tr>
+    <tr><td>Indexation hygiene</td><td>www 301 · /sitemap/ noindexed · default CMS pages killed.</td><td>All clean</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="stage"><span class="n">STAGE 3</span><h2>Live &amp; post-publish (Gate 4 of 4)</h2></div>
+  <div class="card"><table>
+    <tr><th style="width:26%">Gate</th><th>What it does</th></tr>
+    <tr><td>seo-live-gate</td><td>Post-deploy verification of the live URLs.</td></tr>
+    <tr><td>seo-indexation-rescue</td><td>Pulls real index state per URL from Search Console, diagnoses + fixes Crawled/Discovered-not-indexed, pushes via IndexNow and re-requests indexing.</td></tr>
+    <tr><td>seo-rank-war</td><td>The page-2 → position-1 loop on published keywords.</td></tr>
+    <tr><td>seo-link-earning</td><td>Off-page authority plan — the links on-page perfection can't manufacture.</td></tr>
+    <tr><td>local-seo-map-pack</td><td>Google Business Profile + NAP consistency + citations for local verticals.</td></tr>
+  </table></div>
+</section>
+
+<footer>
+  Generated 2026-06-10 · <b>Digital Movement</b> · chain entry point <b>full_audit.py</b> · verdict by <b>gate_to_green.py</b> — GREEN only at 0 blockers
+</footer>
+
+</div>
+<script>
+  const pb=document.getElementById('pb');
+  addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
